@@ -1,0 +1,81 @@
+// ========== STATS CLUSTER ==========
+.page-grid > .stats-cluster { grid-column: 1 / -1; }
+
+.stats-cluster {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 10px;
+  background: var(--surface);
+  box-sizing: border-box;
+
+  > section {
+    background: var(--bg);
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.1);
+    transition: box-shadow .3s ease, transform .3s ease;
+    display: grid;
+    grid-template-rows: 30% 70%;
+    height: 100%;
+    min-height: 0;
+    padding: 20px;
+    box-sizing: border-box;
+
+    &:hover {
+      box-shadow: 0 10px 24px rgba(0,0,0,.08), 0 0 0 3px var(--accent), 0 0 0 6px rgba(48,107,108,.12);
+      transform: translateY(-2px);
+    }
+
+    > h2 {
+      grid-row: 1;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: "Tangerine", cursive;
+      font-size: clamp(32px, 4vw, 43px);
+      color: var(--text);
+      line-height: 1.1;
+      height: 100%;
+    }
+
+    > .pane-body {
+      grid-row: 2;
+      min-height: 0;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+  }
+}
+
+
+@media (max-width: 768px){
+  .stats-cluster{
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+    width: 100%;
+  }
+  .stats-cluster > section{ grid-column: 1 / -1 !important; min-width: 0; }
+
+  #online-user-list,
+  #online-user-stats,
+  #server-stats{
+    min-height: 100px;
+    padding: 16px;
+    box-sizing: border-box;
+    scroll-margin-top: var(--header-h);
+    overflow-wrap: anywhere;
+  }
+  @supports not (height: 100svh){
+    #online-user-list,
+    #online-user-stats,
+    #server-stats{
+      min-height: calc(100vh - var(--header-h));
+    }
+  }
+}

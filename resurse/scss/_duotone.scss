@@ -1,0 +1,70 @@
+
+.lc-duotone{
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 3vw, 24px);
+}
+.duotone{
+  width: clamp(200px, 70vw, 500px);
+  margin-inline: auto;      
+}
+
+
+.duo-img{
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 1 / 1;                     
+  background-image: var(--img);            
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;                 
+  background-color: color-mix(in srgb, var(--surface, #e7e5e2) 85%, transparent); 
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm, 0 8px 24px rgba(0,0,0,.12));
+  filter: none;                             
+  transition: filter .6s ease;
+}
+
+
+.duo-img::before,
+.duo-img::after{
+  content: "";
+  position: absolute;
+  inset: -1px;                 
+  pointer-events: none;
+  transition: transform 2s cubic-bezier(.2,.8,.2,1);
+}
+
+.duo-img::before{
+  background: rgba(47,107,107,0.45);      
+  mix-blend-mode: multiply;                 
+  transform: translateX(-105%);           
+}
+.duo-img::after{
+  background: rgba(254,196,170,0.35);       
+  mix-blend-mode: screen;                   
+  transform: translateX(105%);              
+}
+
+
+.duo-img:hover::before,
+.duo-img:hover::after,
+.duo-img:focus-visible::before,
+.duo-img:focus-visible::after,
+.duo-img:active::before,
+.duo-img:active::after{
+  transform: translateX(0);
+}
+.duo-img:hover,
+.duo-img:focus-visible,
+.duo-img:active{
+  filter: grayscale(100%) contrast(1.05) brightness(1.05);
+}
+
+.duo-cap {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 0.875rem;
+  color: var(--accent-2);
+}

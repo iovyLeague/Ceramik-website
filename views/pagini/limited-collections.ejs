@@ -1,0 +1,89 @@
+<%- include('../fragmente/_head', { titlu: 'Limited Collections' }) %> <%-
+include('../fragmente/_header') %>
+
+<main class="page page--limited">
+  <section class="lc-wrap">
+    <h1 class="lc-title">Limited Collections</h1>
+    <p class="lc-intro">Behind the scenes of our special drops.</p>
+
+    <!-- VIDEO  -->
+    <article class="lc-card">
+      <!-- optional: add the wrapper + select if you want a visible language switch -->
+      <div class="video-with-cc">
+        <div class="video-frame">
+          <video
+            class="lc-video"
+            controls
+            preload="metadata"
+            playsinline
+            poster="/resurse/vtt/poster-vid.png"
+          >
+            <source src="/resurse/vtt/pottery-video.webm" type="video/webm" />
+            <source src="/resurse/vtt/pottery-video.mp4" type="video/mp4" />
+            <track
+              default
+              kind="subtitles"
+              src="/resurse/vtt/subs.ro.vtt"
+              srclang="ro"
+              label="Română"
+            />
+            <track
+              kind="subtitles"
+              src="/resurse/vtt/subs.en.vtt"
+              srclang="en"
+              label="English"
+            />
+          </video>
+        </div>
+
+        <div class="cc-controls" role="group" aria-label="Subtitle language">
+          <label for="cc-vid-1" class="cc-label">Subtitles:</label>
+          <select id="cc-vid-1" class="cc-select">
+            <option value="off">Off</option>
+          </select>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <% if (typeof ag !== 'undefined' && ag && Array.isArray(ag.slides) &&
+  ag.slides.length) { %>
+  <link rel="stylesheet" href="<%= ag.cssHref %>" />
+
+  <section class="lc-animated">
+    <h2 class="lc-card__title">Animated Gallery (<%= ag.count %>)</h2>
+    <figure class="ag" aria-label="Animated gallery with clip-path transition">
+      <% ag.slides.forEach(function(s){ %>
+      <div class="ag__slide">
+        <img class="ag__img" src="<%= s.src %>" alt="<%= s.alt %>" />
+      </div>
+      <% }) %>
+    </figure>
+  </section>
+  <% } else { %>
+  <!-- optional: fallback text -->
+  <p style="text-align: center; opacity: 0.7">No slides to show.</p>
+  <% } %>
+
+  <section class="lc-duotone">
+    <figure class="duotone">
+      <div
+        class="duo-img"
+        role="img"
+        aria-label="Limited collection duotone preview"
+        tabindex="0"
+        style="
+          --img: url('/resurse/img/duto-tone.png');
+          --c1: #2f6b6b; /* shadows (teal)  */
+          --c2: #fec4aa; /* highlights (peach) */
+        "
+      ></div>
+      <figcaption class="duo-cap">
+        Limited collection for the summer season: Italy - inspired by the vibrant colors of Capri.
+      </figcaption>
+    </figure>
+  </section>
+
+</main>
+
+<%- include('../fragmente/_footer') %>

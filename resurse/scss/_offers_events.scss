@@ -1,0 +1,204 @@
+// ========== OFFERS + EVENTS/NEWS CLUSTER ==========
+.offers-events-cluster {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: calc(100vh - var(--header-h));
+  width: 100%;
+  gap: 0;
+  margin: 0;
+  box-sizing: border-box;
+  padding: 10px;
+
+  > #offers {
+    grid-column: 1 / 2;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--surface);
+    padding: 10px;
+    justify-items: center;
+  }
+
+  > .right-col {
+    grid-column: 2 / 3;
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    height: 100%;
+    min-height: 0;
+    justify-items: center;
+    gap: 20px;
+    padding: 10px;
+    box-sizing: border-box;
+    background: var(--surface);
+  }
+
+  /* Card utility */
+  .card-box,
+  .offers-box,
+  > .right-col > :is(#events, #news) {
+    background: var(--bg);
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.1);
+    transition: box-shadow .3s ease, transform .3s ease;
+    width: min(900px, 100%);
+    padding: 20px;
+    box-sizing: border-box;
+
+    &:hover {
+      box-shadow: 0 10px 24px rgba(0,0,0,.08), 0 0 0 3px var(--accent), 0 0 0 6px rgba(48,107,108,.12);
+      transform: translateY(-2px);
+    }
+  }
+
+  /* OFFERS inner layout */
+  .offers-box {
+    height: 100%;
+    display: grid;
+    grid-template-rows: 30% 70%;
+    justify-items: center;
+    margin: 0;
+
+    .offers-content {
+      grid-row: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: "Tangerine", cursive;
+      font-size: clamp(24px, 5vh, 48px);
+      line-height: 1.05;
+      color: var(--text);
+    }
+
+    .table-container {
+      grid-row: 2;
+      height: 100%;
+      display: block;
+      align-items: center;
+      justify-content: center;
+      margin: 0 20px;
+      max-width: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overflow-anchor: none;
+    }
+  }
+
+  /* EVENTS/NEWS inner layout */
+  > .right-col > :is(#events, #news) {
+    display: grid;
+    grid-template-rows: 30% 70%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+
+    > h2 {
+      grid-row: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin: 0;
+      font-family: "Tangerine", cursive;
+      font-size: clamp(42px, 6vw, 72px);
+      color: var(--text);
+    }
+
+    > .pane-body {
+      grid-row: 2;
+      min-height: 0;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+  }
+
+  /* OFFERS table */
+  .offers-table {
+    table-layout: fixed;
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-family: "Mulish", sans-serif;
+    text-align: center;
+    border: 6px double var(--accent-2);
+
+    caption {
+      caption-side: bottom;
+      padding: .6rem;
+      font-size: clamp(12px, 1.6vh, 14px);
+      font-weight: 600;
+      color: var(--accent-2);
+    }
+
+    thead th {
+      background: var(--surface);
+      padding: clamp(6px, 1.2vh, 12px);
+      border: 1px solid #000;
+    }
+
+    td {
+      padding: clamp(6px, 1.2vh, 12px);
+      border: 1px solid #000;
+      transition: all .75s ease;
+    }
+
+    th, td {
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    th:nth-child(1),
+    td:nth-child(1) { width: 4ch; }
+
+    td:nth-child(odd), th:nth-child(odd) { color: var(--text); }
+    td:nth-child(even), th:nth-child(even) { color: var(--accent-2); }
+
+    tbody tr:hover { background: var(--accent); color: #fff; }
+    tbody tr:hover td { border: 5px solid var(--accent-2); transition: all .5s ease; }
+
+    tfoot td {
+      padding: .8rem;
+      font-style: italic;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid #000;
+    }
+  }
+}
+
+
+@media (max-width: 768px){
+  .offers-events-cluster{
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px;
+    width: 100%;
+  }
+  /* unwrap .right-col so #events & #news become separate rows */
+  .offers-events-cluster .right-col{ display: contents !important; }
+
+  #offers, #events, #news{
+    min-height: calc(100svh - var(--header-h));
+    padding: 20px;
+    box-sizing: border-box;
+    scroll-margin-top: var(--header-h);
+    overflow-wrap: anywhere;
+  }
+  @supports not (height: 100svh){
+    #offers, #events, #news{ min-height: calc(100vh - var(--header-h)); }
+  }
+
+  /* inside offers: keep title visible, table scrolls if tall */
+  #offers .offers-box{
+    min-height: inherit;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 12px;
+  }
+  .table-container{ overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .offers-table{ width: 100%; border-collapse: collapse; }
+}

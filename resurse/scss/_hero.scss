@@ -1,0 +1,82 @@
+// ========== HERO ==========
+.hero {
+  height: calc(100vh - var(--header-h));
+  background-image: linear-gradient(rgba(255,255,255,.25), rgba(255,255,255,.25)), url("../img/bg-lg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: grid;
+  grid-template-rows: min-content 1fr min-content;
+  justify-items: center;
+  align-items: center;
+  text-align: center;
+  color: #1f2937;
+  padding-inline: 1.5rem;
+
+  &-top {
+    font-family: "Tangerine", cursive;
+    font-weight: 700;
+    font-size: clamp(48px, 8vw, 100px);
+    margin: 0;
+    align-self: start;
+    padding-top: clamp(20px, 4vh, 60px);
+  }
+
+  &-mid {
+    font-family: "Mulish", sans-serif;
+    font-size: clamp(18px, 2.2vw, 22px);
+    line-height: 1.45;
+    max-width: 900px;
+    margin: 0;
+    place-self: center;
+    color: #334155;
+  }
+
+  &-bottom {
+    font-family: "Mulish", sans-serif;
+    margin: 0;
+    align-self: end;
+    padding-bottom: clamp(16px, 6vh, 48px);
+    color: #475569;
+
+    p { margin: 0 0 .4rem; }
+  }
+
+  .hero-arrow {
+    display: inline-flex; width: 40px; height: 40px;
+    align-items: center; justify-content: center;
+    text-decoration: none; color: var(--accent-2);
+    font-size: 1.5rem; line-height: 1;
+    animation: hero-bounce 1.5s ease-in-out infinite;
+  }
+}
+
+@keyframes hero-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+
+@media (max-width: 768px){
+  #hero{
+    display: grid !important;
+    place-items: center;
+    text-align: center;
+    padding: 0; /* hero edge-to-edge */
+    min-height: calc(100svh - var(--header-h));
+  }
+  @supports not (height: 100svh){
+    #hero{ min-height: calc(100vh - var(--header-h)); }
+  }
+  #hero > *{ margin: 0; max-width: min(80ch, 92vw); }
+
+  /* if the arrow links to #offers, land below header */
+  #offers{ scroll-margin-top: var(--header-h); }
+}
+
+:root[data-theme="dark"] .hero{
+  background-image:
+    linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)), 
+    url("/resurse/img/dark-bg.png");       
+    &-top, &-mid, &-bottom{ color: var(--accent-2); }      
+}

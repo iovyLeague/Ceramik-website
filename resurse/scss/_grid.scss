@@ -1,0 +1,46 @@
+// ========== PAGE GRID & FULL-WIDTH ROWS ==========
+.page-grid {
+  display: grid;
+  gap: 0;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+
+  > #hero,
+  > .offers-events-cluster,
+  > #event-form,
+  > #online-user-list,
+  > #online-user-stats,
+  > #server-stats,
+  > #contact { grid-column: 1 / -1; }
+
+  > #resources { grid-column: 1 / 6; }
+  > #details       { grid-column: 6 / -1; }
+}
+
+/* Equal-height two-column layout shared by resources/details */
+#resources,
+#details {
+  height: calc(100vh - var(--header-h));
+  min-height: 0;
+  padding: 10px;
+  background: var(--surface);
+  box-sizing: border-box;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+
+@media (max-width: 768px){
+  .page-grid{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+  .page-grid > *{
+    grid-column: 1 / -1 !important;
+    width: 100%;
+    min-width: 0; /* prevents inner overflow from forcing sideways scroll */
+  }
+}

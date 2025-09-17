@@ -1,0 +1,52 @@
+<%- include('../fragmente/_head', { titlu: 'Profile' }) %> <%-
+include('../fragmente/_header') %>
+
+<main class="page page--profile" aria-labelledby="profileTitle">
+  <section class="profile-card">
+    <h1 id="profileTitle">Profile Details</h1>
+
+    <form class="profile-form" action="#" method="get" novalidate>
+      <!-- Name -->
+      <div class="field">
+        <label for="pf-name">Name</label>
+        <input id="pf-name" type="text" placeholder="Jane Doe" disabled />
+      </div>
+
+      <!-- Username -->
+      <div class="field">
+        <label for="pf-username">Username</label>
+        <input
+          id="pf-username"
+          type="text"
+          placeholder="ceramik_fan"
+          disabled
+        />
+      </div>
+
+      <!-- Lists -->
+      <div class="lists">
+        <div class="list">
+          <h2>Previous orders</h2>
+          <ul class="list-placeholder">
+            <li>No previous orders</li>
+          </ul>
+        </div>
+
+        <div class="list">
+          <h2>Upcoming events you have registered for</h2>
+          <ul class="list-placeholder">
+            <li>No upcoming events</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions">
+        <a class="btn btn--primary" href="/login">Log In</a>
+        <a class="btn btn--ghost" href="/signup">Sign Up</a>
+      </div>
+    </form>
+  </section>
+</main>
+
+<%- include('../fragmente/_footer') %>

@@ -1,0 +1,123 @@
+// ========== FORM CARD ==========
+#event-form > .form-card {
+  width: 100%;
+  max-width: 900px; /* tweak: 700–1100px depending on taste */
+  margin: 0; /* centers when parent isn’t grid-centered */
+  height: 100%; /* or 100% if you want full height */
+  background: var(--bg);
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  padding: 20px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: min-content 1fr;
+
+  &:hover {
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08), 0 0 0 3px var(--accent),
+      0 0 0 6px rgba(48, 107, 108, 0.12);
+    transform: translateY(-2px);
+  }
+}
+
+.card-title {
+  margin: 0 0 10px;
+  text-align: center;
+  font-family: "Tangerine", cursive;
+  font-size: clamp(42px, 6vw, 72px);
+  color: var(--text);
+}
+
+.page-grid > #event-form {
+  grid-column: 1 / -1;
+  height: calc(100vh - var(--header-h));
+  min-height: 0;
+  display: grid;
+  align-items: stretch; /* was center; stretch so child can fill */
+  justify-items: center; /* keep horizontal centering */
+  padding: 10px;
+  background: var(--surface);
+}
+
+.event-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  font-family: "Mulish", sans-serif;
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    &:focus {
+      border-color: var(--accent-2);
+      box-shadow: 0 0 0 2px rgba(48, 107, 108, 0.2);
+      outline: none;
+    }
+  }
+}
+
+.btn-submit {
+  align-self: center;
+  padding: 10px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent-2);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.25s, transform 0.2s;
+
+  &:hover {
+    background: var(--accent);
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 768px) {
+  /* 1) Section should not be full-screen on mobile */
+  .page-grid > #event-form {
+    height: auto !important;
+    min-height: 0 !important;
+    align-items: start !important;   /* don't stretch children vertically */
+    padding: 10px !important;
+  }
+
+  /* 2) Card should not stretch; form row should size to content */
+  #event-form > .form-card {
+    height: auto !important;
+    grid-template-rows: auto auto !important; /* replaces min-content 1fr */
+    align-content: start;                      /* keep content at the top */
+    row-gap: 8px;
+    padding: 12px !important;
+  }
+
+  /* 3) The <form> itself should not fill remaining space */
+  form.event-form {
+    height: auto !important;
+    min-height: 0 !important;
+    align-self: start !important;
+    gap: 12px;                                   /* tighter spacing (optional) */
+  }
+
+  /* Optional: smaller controls to reduce height even more */
+  form.event-form input,
+  form.event-form select,
+  form.event-form textarea {
+    padding: 8px 10px;
+    font-size: .95rem;
+    border-radius: 6px;
+  }
+  form.event-form textarea { min-height: 96px; }
+  
+}
+

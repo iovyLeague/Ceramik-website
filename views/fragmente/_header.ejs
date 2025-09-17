@@ -1,0 +1,62 @@
+<header>
+  <div class="logo">
+    <a href="index.ejs">
+      <img src="/resurse/img/logo.png" alt="Ceramik logo" />
+    </a>
+  </div>
+
+  <!-- NAV (desktop-first) -->
+  <nav aria-label="Main navigation" class="site-nav">
+    <!-- small-screen toggle (hidden on desktop by CSS) -->
+    <input type="checkbox" id="menu-toggle" class="menu-toggle" hidden />
+    <label for="menu-toggle" class="nav-toggle" aria-label="Toggle menu">
+      <span class="lines"></span>
+      <div class="bar bar1"></div>
+      <div class="bar bar2"></div>
+      <div class="bar bar3"></div>
+    </label>
+
+    <ul id="primary-menu">
+      <li>
+        <a href="/home" class="nav-home">
+          <span class="label">Home</span>
+        </a>
+      </li>
+
+      <!-- use absolute hashes so they work from any page -->
+      <li><a href="/#offers">Offers</a></li>
+      <li><a href="/#events">Events</a></li>
+
+      <li class="has-submenu">
+        <a href="#" class="submenu-toggle">Products</a>
+        <ul class="submenu">
+          <li>
+            <a href="/collections"><span class="link-text">Collection</span></a>
+          </li>
+          <li>
+            <a href="/limited-collections"
+              ><span class="link-text">Limited Collections</span></a
+            >
+          </li>
+        </ul>
+      </li>
+
+      <li><a href="/profile">Profile</a></li>
+      <li><a href="/pages/cart.html">Cart</a></li>
+
+      <!-- dark/light theme -->
+      <li class="menu-theme">
+        <button
+          id="themeToggle"
+          class="theme-toggle"
+          aria-label="Toggle theme"
+          aria-pressed="false"
+          title="Switch theme"
+        >
+          <i class="fa-solid fa-sun icon icon-sun" aria-hidden="true"></i>
+          <i class="fa-solid fa-moon icon icon-moon" aria-hidden="true"></i>
+        </button>
+      </li>
+    </ul>
+  </nav>
+</header>

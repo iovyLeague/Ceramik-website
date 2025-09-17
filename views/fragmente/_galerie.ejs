@@ -1,0 +1,33 @@
+<%
+  const imgs  = (galerie && Array.isArray(galerie.items)) ? galerie.items : [];
+  // 12 slots, row-major; 'gap' = the empty holes 5 and 8
+  const slots = ['img','img','img','img','gap','img','img','gap','img','img','img','img'];
+  let i = 0;
+%>
+
+<section class="galerie" aria-label="Galerie imagini">
+  <div class="gal-wrap <%= (typeof compact !== 'undefined' && compact) ? 'gal-wrap--compact' : '' %>">
+    <div class="gal-grid">
+      <% slots.forEach(function(slot){ %>
+        <% if (slot === 'gap') { %>
+          <div class="gal-gap" aria-hidden="true"></div>
+        <% } else if (i < imgs.length) { const it = imgs[i++]; %>
+          <figure class="gal-item" title="<%= it.title %>">
+            <picture>
+              <source media="(min-width:1024px)" srcset="<%= it.src_lg %>">
+              <source media="(min-width:640px)"  srcset="<%= it.src_md %>">
+              <img src="<%= it.src_sm %>" alt="<%= it.alt %>">
+            </picture>
+            <figcaption>
+              <span class="gal-cap-title"><%= it.titlu %></span>
+              <% if (it.descriere) { %><span class="gal-cap-desc"><%= it.descriere %></span><% } %>
+            </figcaption>
+          </figure>
+        <% } else { %>
+          <!-- filler so we always have 12 cells on desktop -->
+          <div class="gal-empty" aria-hidden="true"></div>
+        <% } %>
+      <% }) %>
+    </div>
+  </div>
+</section>

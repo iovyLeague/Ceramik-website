@@ -1,0 +1,79 @@
+/* --- Footer: compact, address inline on desktop, stacked on mobile --- */
+footer{
+  border-top: 1px solid rgba(0,0,0,.06);
+  background: var(--bg);
+
+  /* compact spacing */
+  --footer-pad: 12px;
+  --footer-gap: 6px;
+  --footer-fs: clamp(12px, 3.2vw, 14px);
+  --footer-link: var(--accent-2);
+  --footer-link-hover: var(--accent);
+
+  /* footer container */
+  display: flex;
+  flex-direction: column;          /* address on first row, copyright on second */
+  align-items: center;             /* center contents horizontally */
+  gap: 8px;
+  padding: var(--footer-pad) clamp(12px, 4vw, 24px);
+  line-height: 1.25;
+
+  /* address block */
+  address{
+    font-style: normal;
+    display: flex;                 /* items next to each other */
+    flex-wrap: wrap;               /* wrap if too tight */
+    align-items: center;
+    justify-content: center;       /* keep centered */
+    gap: var(--footer-gap) 16px;   /* row/column gaps */
+    margin: 0;
+  }
+  address p{
+    margin: 0;
+    display: flex;                 /* "Label: value" inline */
+    gap: 6px;
+    font-size: var(--footer-fs);
+    white-space: nowrap;           /* keeps each pair together */
+  }
+
+  /* copyright row: ALWAYS centered */
+  > p{
+    margin: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;       /* always centered */
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    text-align: center;
+    font-size: var(--footer-fs);
+  }
+
+  small{ color: var(--muted); }
+
+  /* links: no underline + custom color (scoped to footer) */
+  a{
+    text-decoration: none;
+    color: var(--footer-link);
+  }
+  a:visited{ color: var(--footer-link); }
+  a:hover,
+  a:active{ color: var(--footer-link-hover); }
+  a:focus-visible{
+    outline: 2px solid var(--footer-link);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* Phones: stack address items vertically & center them */
+@media (max-width: 768px){
+  footer{
+    --footer-pad: 10px;
+    --footer-gap: 4px;
+  }
+  footer address{
+    flex-direction: column;        /* stacked */
+    align-items: center;
+  }
+}

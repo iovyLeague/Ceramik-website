@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="author" content="Your Name" />
+  <meta name="keywords" content="pottery, ceramics, handmade, cups, plates" />
+  <meta name="description" content="Ceramik — handmade pottery store." />
+  <title>Ceramik</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="/resurse/ico/favicon.ico?v=1" type="image/x-icon">
+
+  <!-- Theme boot: set data-theme from localStorage (default dark) BEFORE CSS -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var defaultTheme = 'dark';
+        if (!saved) {
+          saved = defaultTheme;
+        }
+        document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&family=Mulish:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+
+  <!-- Site CSS -->
+  <link rel="stylesheet" href="/resurse/css/style.css?v=1" />
+
+  <!-- Defer scripts -->
+  <script src="/resurse/js/theme.js" defer></script>
+  <script src="/resurse/js/video-cc.js" defer></script>
+  <script src="/resurse/js/main.js" defer></script>
+</head>
+
+<body id="top" class="layout">
+  <a href="#content" class="skip-link">Skip to content</a>
+
+  <header>
+    <div class="logo">
+      <a href="index.html">
+        <img src="/resurse/img/logo.png" alt="Ceramik logo" />
+      </a>
+    </div>
+
+    <!-- NAV (desktop-first) -->
+    <nav aria-label="Main navigation" class="site-nav">
+      <!-- small-screen toggle (hidden on desktop by CSS) -->
+      <input type="checkbox" id="menu-toggle" class="menu-toggle" hidden />
+      <label for="menu-toggle" class="nav-toggle" aria-label="Toggle menu">
+        <span class="lines"></span>
+        <div class="bar bar1"></div>
+        <div class="bar bar2"></div>
+        <div class="bar bar3"></div>
+      </label>
+
+      <ul id="primary-menu">
+        <li>
+          <a href="index.html" class="nav-home">
+            <span class="label">Home</span>
+          </a>
+        </li>
+
+        <!-- absolute hashes so they work from any page -->
+        <li><a href="#offers">Offers</a></li>
+        <li><a href="#events">Events</a></li>
+
+        <li class="has-submenu">
+          <a href="#" class="submenu-toggle">Products</a>
+          <ul class="submenu">
+            <li><a href="/collections"><span class="link-text">Collection</span></a></li>
+            <li><a href="/limited-collections"><span class="link-text">Limited Collections</span></a></li>
+          </ul>
+        </li>
+
+        <li><a href="/profile">Profile</a></li>
+        <li><a href="/pages/cart.html">Cart</a></li>
+
+        <!-- dark/light theme -->
+        <li class="menu-theme">
+          <button id="themeToggle"
+                  class="theme-toggle"
+                  aria-label="Toggle theme"
+                  aria-pressed="false"
+                  title="Switch theme">
+            <i class="fa-solid fa-sun icon icon-sun" aria-hidden="true"></i>
+            <i class="fa-solid fa-moon icon icon-moon" aria-hidden="true"></i>
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="content" class="page-grid">
+    <!-- 1: Hero -->
+    <section id="hero" class="hero">
+      <div class="hero-top">Welcome!</div>
+
+      <!-- HERO PICTURE (responsive) -->
+      <figure class="hero-figure">
+        <picture>
+          <source media="(max-width: 600px)" srcset="/resurse/img/bg-sm.jpg">
+          <source media="(max-width: 1024px)" srcset="/resurse/img/bg-md.jpg">
+          <img src="/resurse/img/bg-lg.jpg" alt="Ceramic tiles in pastel colors">
+        </picture>
+        <figcaption class="visually-hidden">Unique pottery creations for your home</figcaption>
+      </figure>
+
+      <div class="hero-mid">
+        Discover unique, handcrafted pottery designed to bring warmth and style
+        into your home.
+      </div>
+
+      <div class="hero-bottom">
+        <p>
+          Scroll down to discover our latest creations, events, and special
+          offers.
+        </p>
+        <a href="#offers" class="hero-arrow">↓</a>
+      </div>
+    </section>
+
+    <!-- 2: OFFERS — full width -->
+    <div class="offers-events-cluster">
+      <section id="offers" aria-label="Offers">
+        <div class="offers-box">
+          <div class="offers-content">
+            <h1>This week’s offers</h1>
+          </div>
+          <div class="table-container">
+            <table class="offers-table">
+              <caption>Do not miss out on the latest offers!</caption>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Product</th>
+                  <th>Offer</th>
+                  <th>Discount Code</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>Pink ceramic set of 6</td>
+                  <td>Buy the 6 piece set for the price of the 3 piece set</td>
+                  <td>Add the code <strong>"pink643"</strong> to cart</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>Blue ceramic set of 6</td>
+                  <td>Buy the 6 piece set for the price of the 3 piece set</td>
+                  <td>Add the code <strong>"blue643"</strong> to cart</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>Green ceramic set of 6</td>
+                  <td>Buy the 6 piece set for the price of the 3 piece set</td>
+                  <td>Add the code <strong>"green643"</strong> to cart</td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td>Black ceramic mug</td>
+                  <td>50% off</td>
+                  <td>Add the code <strong>"black50"</strong> to cart</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="4">* Limited time offers — while stocks last</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <div class="right-col">
+        <section id="events" aria-label="Events">
+          <h2>Events</h2>
+          <div class="pane-body">
+            <p>
+              Join us for our upcoming pottery workshops! Feel free to complete
+              the <a href="#event-form" class="internal-link">registration form</a>
+              and get the latest updates.
+            </p>
+          </div>
+        </section>
+
+        <section id="news" aria-label="News">
+          <h2>News</h2>
+          <div class="pane-body">
+            <p>Stay tuned for the latest updates and announcements!</p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ZONE 5–7: three cards inline -->
+    <section class="stats-cluster" aria-label="Statistici">
+      <section id="online-user-list" aria-label="Lista utilizatori online">
+        <h2>Utilizatori online</h2>
+        <div class="pane-body">
+          <p>Data will be available soon</p>
+        </div>
+      </section>
+
+      <section id="online-user-stats" aria-label="Date & statistici utilizator">
+        <h2>Date utilizator & statistici</h2>
+        <div class="pane-body">
+          <p class="user-ip">IP: <!-- populated by server in EJS; static placeholder --> 0.0.0.0</p>
+        </div>
+      </section>
+
+      <section id="server-stats" aria-label="Date site & server">
+        <h2>Date site & server</h2>
+        <div class="pane-body">
+          <p>Data will be available soon</p>
+        </div>
+      </section>
+    </section>
+
+    <!-- RESOURCES — right (spans columns 8–12) -->
+    <section id="resources" class="sec sec--resources" aria-label="Resources">
+      <div class="card-box resources-card">
+        <div class="card-header">
+          <h2 class="card-title">Resources</h2>
+          <p class="resources-intro">
+            Feel free to check some free tutorials on pottery
+          </p>
+        </div>
+
+        <!-- container-iframe with taburi-iframe + iframe -->
+        <div class="container-iframe">
+          <iframe
+            name="ifr-video"
+            src="https://www.youtube.com/embed/1Gic5nYiAjM"
+            title="Pottery tutorial"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            loading="lazy"
+          ></iframe>
+
+          <div class="taburi-iframe" role="tablist" aria-label="Tutoriale video">
+            <a href="https://www.youtube.com/embed/1Gic5nYiAjM" target="ifr-video" role="tab">Tutorial 1</a>
+            <a href="https://www.youtube.com/embed/-YCGK33c0xs" target="ifr-video" role="tab">Tutorial 2</a>
+            <br />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="details" class="sec sec--details" aria-label="Details">
+      <div class="card-box details-card">
+        <h2 class="card-title">Details</h2>
+
+        <div class="pane-body">
+          <!-- 1. FAQ -->
+          <details class="detail-item">
+            <summary>
+              <span>How do I register for the events?</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="chev">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </summary>
+            <div class="detail-content">
+              Complete the registration form below with your details and receive a
+              confirmation email within 24 hours.
+            </div>
+          </details>
+
+          <!-- 2. Oferte/Promo -->
+          <details class="detail-item">
+            <summary>
+              <span>How often do you offer promotions?</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="chev">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </summary>
+            <div class="detail-content">
+              We have a new promotion every week! Check the
+              <a href="#offers" class="internal-link">This week’s offers</a>
+              section above for the latest deals.
+            </div>
+          </details>
+
+          <!-- 3. Explicații glazuri -->
+          <details class="detail-item">
+            <summary>
+              <span>Glazes & firing temperatures</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="chev">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </summary>
+            <div class="detail-content">
+              <p>
+                Check out this
+                <a
+                  href="https://www.soulceramics.com/pages/guide-to-kiln-temperature-ranges-for-pottery?srsltid=AfmBOorq-xvKAzqJZv4fziWDSrlQJbNwDQl4_2L-1mM2ZWEbhtEb1iLs"
+                  target="_blank"
+                  class="external-link"
+                  rel="noopener noreferrer"
+                >
+                  article
+                </a>
+                on what the best temperatures and conditions are when it comes to
+                pottery.
+              </p>
+            </div>
+          </details>
+
+          <!-- 4. Livrare & retur -->
+          <details class="detail-item">
+            <summary>
+              <span>Delivery & Return</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="chev">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </summary>
+            <div class="detail-content">
+              We package in recyclable boxes with paper protection. Returns within
+              14 days for unused and non-defective products - customer pays return
+              shipping.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8) EVENT REGISTRATION FORM — left (spans columns 1–8) -->
+    <section id="event-form" class="sec sec--form" aria-label="Event registration">
+      <div class="card-box form-card">
+        <h2 class="card-title">Register for an event</h2>
+
+        <form class="event-form" action="#" method="post" novalidate>
+          <label>
+            Full name
+            <input type="text" name="name" required />
+          </label>
+
+          <label>
+            Email
+            <input type="email" name="email" required />
+          </label>
+
+          <label>
+            Choose event
+            <select name="event" required>
+              <option value="">Select…</option>
+              <option value="workshop">Pottery party - mugs & pups (23rd of September)</option>
+              <option value="glaze-demo">Halloween plates (20th of October)</option>
+            </select>
+          </label>
+
+          <label>
+            Notes
+            <textarea name="notes" rows="4" placeholder="Any preferences or questions?"></textarea>
+          </label>
+
+          <button type="submit" class="btn-submit">Register</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  
+  <section id="gallery" aria-label="Gallery"></section>
+
+  <footer aria-label="Site footer">
+    <address>
+      <p>Phone: <a href="tel:+40712345678">+40 712 345 678</a></p>
+      <p>
+        Address:
+        <a
+          href="https://www.google.com/maps?q=Facultatea+de+Matematica+si+Informatica+Bucuresti"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Strada Academiei 14
+        </a>
+      </p>
+      <p>Email: <a href="mailto:hello@ceramik.test">hello@ceramik.test</a></p>
+      <p>
+        Chat:
+        <a href="https://wa.me/40712345678" target="_blank" rel="noopener noreferrer">WhatsApp chat</a>
+      </p>
+    </address>
+
+    <p>
+      <small>&copy; <time datetime="2025-08-12">August 12, 2025</time> Ceramik</small>
+    </p>
+  </footer>
+
+  <a href="#top" class="back-to-top" aria-label="Back to top">↑</a>
+</body>
+</html>

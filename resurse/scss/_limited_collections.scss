@@ -1,0 +1,133 @@
+.page--limited {
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  
+}
+
+.lc-wrap {
+  width: min(1100px, 100%);
+  background-color: var(--bg);
+  border-radius: 16px;
+  
+}
+
+.lc-title {
+  margin-top: 2.5rem;
+  margin-bottom: 0px;
+  font-size: clamp(2.5rem, 2.8vw, 2rem);
+  text-align: center;
+  font-family: "Tangerine", "Mulish", cursive;
+}
+.lc-intro {
+  margin: 0 0 1.5rem;
+  text-align: center;
+  color: var(--accent-2);
+  font-family: "Mulish", sans-serif;
+}
+
+.lc-card {
+  margin: 1rem auto 2rem;
+  width: min(960px, 95%);
+}
+.lc-card__title {
+  margin: 0 0 .75rem;
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  text-align: center;
+}
+
+/* ───────────────────────────────────────────
+   Video + CC wrapper → keeps selector centered and "attached"
+   ─────────────────────────────────────────── */
+/* wrapper still centers the block and sets an outer max width */
+.video-with-cc {
+  width: 100%;
+  max-width: 720px;              /* ↓ tighten if the frame feels too wide */
+  margin: .75rem auto 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* frame uses a CSS variable for ratio — defaults to 16:9 */
+.video-frame {
+  --ar-x: 16;
+  --ar-y: 9;
+  width: 90%;             
+  max-width: 900px;       /* limită superioară  */
+  min-width: 280px;       /* limită inferioară  */
+  margin: 0 auto;         /* centrat */
+  aspect-ratio: 16 / 9;   /* folosește aspect-ratio */
+  height: auto;           
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #bdbdbd;
+  box-shadow: 0 10px 28px rgba(0,0,0,.12);
+}
+
+/* Fallback dacă browserul nu suportă aspect-ratio */
+@supports not (aspect-ratio: 1 / 1) {
+  .video-frame {
+    position: relative;
+    height: auto;
+  }
+  .video-frame::before {
+    content: "";
+    display: block;
+    padding-top: calc(100% * var(--ar-y) / var(--ar-x)); // păstrează proporția
+  }
+}
+
+/* video fills the frame */
+.lc-video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: contain;           
+  background: #000;            
+  --cc-font-size: clamp(0.8rem, 1.6vw, 1.05rem);
+  --cc-line-height: 1.35;
+}
+
+/* captions */
+.lc-video::cue {
+  font-size: var(--cc-font-size);
+  line-height: var(--cc-line-height);
+  background: rgba(255,255,255,0.95);
+  color: var(--accent);
+  text-shadow: none;
+  font-family: "Mulish", sans-serif;
+}
+
+/* controls stay attached & centered */
+.cc-controls {
+  margin-top: .6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .3rem .6rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 100px;
+  background: var(--accent-2);
+  white-space: nowrap;
+  color: #fff;
+}
+.cc-select {
+  min-width: 6.5rem; max-width: 70vw;
+  padding: .35rem .55rem;
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+@media (max-width: 640px) {
+    .page--limited {
+      padding: 10px;
+    }
+  .video-with-cc { max-width: 100%; }
+  .lc-video { --cc-font-size: clamp(0.75rem, 3.3vw, 0.95rem); --cc-line-height: 1.28; }
+  .video-frame {
+    aspect-ratio: auto;  
+    height: 70vh;        
+  }
+}

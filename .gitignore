@@ -1,0 +1,15 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn.lock
+pnpm-lock.yaml
+
+# Build / temp / generated
+temp/
+backup/
+resurse/css/generated/
+.rescache/
+.DS_Store
+
+# Env / secrets (if any)
+.env

@@ -1,0 +1,64 @@
+// ========== LINKS (internal/external) ==========
+:root {
+  --link: var(--accent-2);
+  --link-hover: var(--accent);
+  --link-visited: #9836bc;
+  --link-highlight: #fec4aa;
+}
+
+.external-link {
+  color: var(--link);
+  text-decoration: none;
+  position: relative;
+  transition: color .0s;
+
+  &:visited { color: var(--link-visited); }
+
+  &::before {
+    content: "\2197";
+    margin-right: 4px;
+    font-size: 150%;
+    vertical-align: middle;
+    color: var(--link);
+    transition: color .3s ease;
+  }
+
+  &:hover::before,
+  &:focus-visible::before { color: var(--accent); }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+.internal-link {
+  position: relative;
+  color: var(--link);
+  text-decoration: none;
+  transition: color .3s ease;
+  z-index: 0;
+
+  &:visited { color: var(--link-visited); }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, var(--link-highlight) 0%, var(--link-highlight) 40%, transparent 80%, transparent 100%);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 0% 0%;
+    transition: background-size .4s ease;
+    z-index: -1;
+  }
+
+  &:hover::before { background-size: 120% 90%; }
+
+  &:active {
+    outline: 2px solid var(--accent-2);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}

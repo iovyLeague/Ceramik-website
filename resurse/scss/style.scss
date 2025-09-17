@@ -1,0 +1,47 @@
+// import all partials here => compile to a single CSS file
+
+@use "variables" as *;   // tokens & CSS vars first (defines --header-h fallback, etc.)
+@use "mixins" as *;      // functions/mixins available to everything below
+
+/* foundation */
+@use "base";             // resets, box-sizing, global typography
+@use "links";            // global <a> styles (belongs with base)
+
+/* layout */
+@use "grid";             // 12-col desktop grid + mobile 1-col rules
+@use "header_nav";       // sticky/fixed header styles and nav
+
+/* sections */
+@use "hero";
+@use "back_to_top";
+@use "offers_events";
+@use "stats";
+@use "iframe_card";      // Resources & Details 
+@use "form";
+@use "profile";  
+@use "limited_collections";
+@use "galerie";
+@use "duotone";
+@use "reflect";          // reflected heading effect
+
+
+/* footer last */
+@use "footer";
+
+
+/* sticky footer layout */
+html, body { height: 100%; margin: 0; }
+
+.layout {
+  min-height: 100dvh;         /* or 100svh for iOS if you prefer */
+  display: flex;
+  flex-direction: column;
+}
+
+/* let main take remaining space */
+main { flex: 1 0 auto; }
+
+/* footer sits at the bottom when content is short */
+footer { margin-top: auto; }
+
+

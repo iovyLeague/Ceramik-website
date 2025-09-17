@@ -1,0 +1,78 @@
+
+.back-to-top{
+  --btn-size: clamp(44px, 6.5vw, 56px);
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2000;
+  display: grid;                 
+  place-items: center;
+  width: var(--btn-size);
+  height: var(--btn-size);
+  border-radius: 50%;
+  border: 5px dashed var(--accent-2);
+  background: linear-gradient(
+    180deg,
+    #1c4849 0%,
+    #6fb5b6 50%,
+    #1c4849 100%
+  );
+  box-shadow: 0 6px 16px rgba(0,0,0,.18);
+
+  --rot: 0deg;                   
+  transform: rotate(var(--rot));
+  transition: transform .6s ease, opacity .2s ease;
+
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* ramane sageata in sus */
+.back-to-top .arrow{
+  font-size: clamp(18px, 3.5vw, 22px);
+  line-height: 1;
+  color: #fff;
+  transform: rotate(calc(-1 * var(--rot)));
+  transition: transform .6s ease;
+}
+
+/* hover si sa se vada */
+.back-to-top:hover{
+  --rot: 360deg;
+  opacity: 1;
+}
+
+/* cand e vizibil */
+.back-to-top.is-visible{
+  opacity: .6;                   
+  pointer-events: auto;
+  visibility: visible;
+}
+
+/* text de pe langa buton */
+.back-to-top::after{
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 50%;
+  transform: translateX(50%) translateY(6px);
+  padding: 6px 8px;
+  font-size: 12px;
+  color: #fff;
+  background: rgba(0,0,0,.8);
+  border-radius: 6px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.back-to-top:hover::after{
+  opacity: 1;
+  transform: translateX(50%) translateY(0);
+}
+
+a.back-to-top{
+  text-decoration: none !important;
+}
+

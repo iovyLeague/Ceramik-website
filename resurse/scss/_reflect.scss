@@ -1,0 +1,74 @@
+/* OUTER WRAPPER: controls overall vertical position */
+.title-block{
+  /* tune these two to move the whole block */
+  --title-top: 12px;           /* push everything down from the top */
+  --refl-reserve: 2.8em;       /* space reserved for the reflection below */
+
+  display: flex;
+  justify-content: center;
+}
+
+/* INNER WRAPPER: hover scope, content width, and reflection space */
+#titlu-galerie{
+  position: relative;
+  display: inline-block;       /* hover area = word width */
+  padding: 12px 16px;
+  padding-bottom: calc(12px + var(--refl-reserve));
+}
+
+/* Typography (Tangerine + smaller as requested) */
+#text, #text-reflectat{
+  font-family: "Tangerine", cursive;
+  font-weight: 700;
+  font-size: clamp(2.4rem, 6vw, 3.2rem);  /* a bit smaller than before */
+  line-height: 1;
+  margin: 0;                               /* remove default h1 margins */
+}
+
+/* Main title */
+#text{
+  position: relative;
+  display: inline-block;
+  padding: 0 8px;                          /* tiny inner cushion */
+  /* optional frame just around the word:
+  border: 2px solid currentColor; border-radius: 10px;
+  */
+}
+
+/* Reflection: sits RIGHT under the word, inside the reserved padding area */
+#text-reflectat{
+  position: absolute;
+  left: -30px;
+  /* place it at the bottom edge of the content, then pull it up into the padding */
+  top: calc(100% - var(--refl-reserve) + 0.4rem);
+  width: 100%;
+  text-align: center;
+  margin: 0; padding: 0;
+  pointer-events: none;
+  opacity: 0.65;
+  filter: blur(0.8px);
+
+  /* TEACHER ORDER (important!) — default = grows downward */
+  transform-origin: 0 0; /* top-left */
+  transform: rotateX(180deg) skew(-45deg) scaleY(.5) translate(10px,-25px);
+
+  transition: transform .35s ease, filter .2s ease, opacity .2s ease;
+
+  /* soft fade toward the bottom */
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.95), rgba(0,0,0,0));
+          mask-image: linear-gradient(to bottom, rgba(0,0,0,.95), rgba(0,0,0,0));
+}
+
+/* Hover: elongate the reflection (DOWNWARD by default) 
+#titlu-galerie:hover #text-reflectat,
+#text:hover + #text-reflectat{
+  transform: rotateX(180deg) skew(-45deg) scaleY(1.35) translate(10px,-25px);
+  filter: blur(1px);
+} */
+
+
+#text-reflectat{ transform-origin: 0 100%; }
+#titlu-galerie:hover #text-reflectat,
+#text:hover + #text-reflectat{
+  transform: rotateX(180deg) skew(-45deg) scaleY(.95) translate(10px,-16px);
+}

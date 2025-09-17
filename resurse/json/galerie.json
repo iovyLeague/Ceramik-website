@@ -1,0 +1,152 @@
+{
+  "cale_galerie": "/resurse/img",
+  "imagini": [
+    {
+      "cale_imagine": "black-mug.jpg",
+      "titlu": "Black Mug",
+      "descriere": "Ceramic mug in black glaze.",
+      "sfert_ora": [1, 3],
+      "alt": "Black ceramic mug"
+    },
+    {
+      "cale_imagine": "blue-mug.jpg",
+      "titlu": "Blue Mug",
+      "descriere": "Ceramic mug in deep blue.",
+      "sfert_ora": [2, 4],
+      "alt": "Blue ceramic mug"
+    },
+    {
+      "cale_imagine": "blue-plates-3.1.jpg",
+      "titlu": "Blue Plates (3.1)",
+      "descriere": "Blue plates set, variant 3.1.",
+      "sfert_ora": [3, 1],
+      "alt": "Blue plates set variant 3.1"
+    },
+    {
+      "cale_imagine": "blue-plates-3.jpg",
+      "titlu": "Blue Plates (3)",
+      "descriere": "Set of 3 blue plates.",
+      "sfert_ora": [4, 2],
+      "alt": "Set of 3 blue plates"
+    },
+    {
+      "cale_imagine": "blue-plates-6.1.jpg",
+      "titlu": "Blue Plates (6.1)",
+      "descriere": "Blue plates set, variant 6.1.",
+      "sfert_ora": [1, 3],
+      "alt": "Blue plates set variant 6.1"
+    },
+    {
+      "cale_imagine": "blue-plates-6.jpg",
+      "titlu": "Blue Plates (6)",
+      "descriere": "Set of 6 blue plates.",
+      "sfert_ora": [2, 4],
+      "alt": "Set of 6 blue plates"
+    },
+    {
+      "cale_imagine": "green-mug.jpg",
+      "titlu": "Green Mug",
+      "descriere": "Ceramic mug in moss green.",
+      "sfert_ora": [3, 1],
+      "alt": "Green ceramic mug"
+    },
+    {
+      "cale_imagine": "green-plates-3.jpg",
+      "titlu": "Green Plates (3)",
+      "descriere": "Set of 3 green plates.",
+      "sfert_ora": [4, 2],
+      "alt": "Set of 3 green plates"
+    },
+    {
+      "cale_imagine": "green-plates-6.jpg",
+      "titlu": "Green Plates (6)",
+      "descriere": "Set of 6 green plates.",
+      "sfert_ora": [1, 3],
+      "alt": "Set of 6 green plates"
+    },
+    {
+      "cale_imagine": "orange-vase.jpg",
+      "titlu": "Orange Vase",
+      "descriere": "Tall vase in warm orange.",
+      "sfert_ora": [2, 4],
+      "alt": "Orange ceramic vase"
+    },
+    {
+      "cale_imagine": "pear-vase.jpg",
+      "titlu": "Pear Vase",
+      "descriere": "Pear-shaped vase, matte finish.",
+      "sfert_ora": [3, 1],
+      "alt": "Pear-shaped ceramic vase"
+    },
+    {
+      "cale_imagine": "pink-mugs.jpg",
+      "titlu": "Pink Mugs",
+      "descriere": "Pair of mugs in blush pink.",
+      "sfert_ora": [4, 2],
+      "alt": "Pair of pink mugs"
+    },
+    {
+      "cale_imagine": "pink-plates-3.1.jpg",
+      "titlu": "Pink Plates (3.1)",
+      "descriere": "Pink plates set, variant 3.1.",
+      "sfert_ora": [1, 3],
+      "alt": "Pink plates set variant 3.1"
+    },
+    {
+      "cale_imagine": "pink-plates-4.jpg",
+      "titlu": "Pink Plates (4)",
+      "descriere": "Set of 4 pink plates.",
+      "sfert_ora": [2, 4, 3],
+      "alt": "Set of 4 pink plates"
+    },
+    {
+      "cale_imagine": "pink-plates-6.1.jpg",
+      "titlu": "Pink Plates (6.1)",
+      "descriere": "Pink plates set, variant 6.1.",
+      "sfert_ora": [3, 4, 1],
+      "alt": "Pink plates set variant 6.1"
+    },
+    {
+      "cale_imagine": "pink-plates-6.jpg",
+      "titlu": "Pink Plates (6)",
+      "descriere": "Set of 6 pink plates.",
+      "sfert_ora": [4, 2, 3],
+      "alt": "Set of 6 pink plates"
+    },
+    {
+      "cale_imagine": "rasberry-vase.jpg",
+      "titlu": "Raspberry Vase",
+      "descriere": "Vase in raspberry red tone.",
+      "sfert_ora": [1, 3, 4],
+      "alt": "Raspberry red ceramic vase"
+    },
+    {
+      "cale_imagine": "yellow-mug.jpg",
+      "titlu": "Yellow Mug",
+      "descriere": "Sunny yellow ceramic mug.",
+      "sfert_ora": [1, 4, 3],
+      "alt": "Yellow ceramic mug"
+    },
+    {
+      "cale_imagine": "yellow-plates-3.jpg",
+      "titlu": "Yellow Plates (3)",
+      "descriere": "Set of 3 yellow plates.",
+      "sfert_ora": [3, 2, 4],
+      "alt": "Set of 3 yellow plates"
+    },
+    {
+      "cale_imagine": "yellow-plates-6.1.jpg",
+      "titlu": "Yellow Plates (6.1)",
+      "descriere": "Yellow plates set, variant 6.1.",
+      "sfert_ora": [4, 2, 1],
+      "alt": "Yellow plates set variant 6.1"
+    },
+    {
+      "cale_imagine": "yellow-plates-6.jpg",
+      "titlu": "Yellow Plates (6)",
+      "descriere": "Set of 6 yellow plates.",
+      "sfert_ora": [1, 3, 2],
+      "alt": "Set of 6 yellow plates"
+    }
+  ]
+}

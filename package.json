@@ -1,0 +1,26 @@
+{
+  "name": "ceramik",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node index.js",
+    "watch:sass": "sass resurse/scss/style.scss resurse/css/style.css --watch --no-source-map",
+    "watch:server": "nodemon --ext js,ejs --watch index.js --watch views --watch resurse/js index.js",
+    "dev": "concurrently -n SASS,SERVER -c cyan,magenta \"npm:watch:sass\" \"npm:watch:server\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "nodemon": "^3.1.10",
+    "sass": "^1.91.0"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "sharp": "^0.34.3"
+  }
+}

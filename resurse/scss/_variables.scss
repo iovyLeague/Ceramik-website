@@ -1,0 +1,37 @@
+// ========== TOKENS & THEME ==========
+:root {
+  --bg: #ffffff;
+  --surface: #e7e5e2;
+  --text: #000000;
+  --muted: #8d9da0;
+  --accent: #fec4aa;
+  --accent-2: #306b6c;
+  --radius: 14px;
+  --nav-h: 68px;
+  --header-h: var(--nav-h, 68px);
+  --shadow-inset: 0 8px 24px rgba(0,0,0,.06) inset, 0 1px 0 rgba(255,255,255,.6) inset;
+  --fs: 16px;
+  --fs-nav: 1rem;
+  --underline-thick: 3px;
+}
+
+/* ========== DARK THEME ========== */
+:root[data-theme="dark"] {
+ 
+  --bg:        #0b0f14;   
+  --surface:   #111827;   
+  --text:      #e5e7eb;   
+  --muted:     #9aa4b2;   
+  --accent:    #fec4aa;   
+  --accent-2:  #58a4a6;   
+  --radius:    14px;
+  --nav-h:     68px;
+  --header-h:  var(--nav-h, 68px);
+
+  --shadow-inset: 0 8px 24px rgba(0,0,0,.50) inset,
+                  0 1px 0 rgba(255,255,255,.06) inset;
+  --fs:        16px;
+  --fs-nav:    1rem;
+  --underline-thick: 3px;
+  color-scheme: dark;
+}
